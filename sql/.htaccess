@@ -1,0 +1,4 @@
+# Защита SQL файлов
+Order Deny,Allow
+Deny from all
+

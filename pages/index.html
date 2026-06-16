@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskHub - демо</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a class="logo" href="#tasks">TaskHub</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <button class="nav-link active" data-view="tasks"><i class="bx bx-task"></i> Мои задачи</button>
+          <button class="nav-link" data-view="board"><i class="bx bx-columns"></i> Доска</button>
+          <button class="nav-link" data-view="projects"><i class="bx bx-folder"></i> Проекты</button>
+          <button class="nav-link" data-view="friends"><i class="bx bx-user-plus"></i> Друзья</button>
+          <button class="nav-link" data-view="motivation"><i class="bx bx-trophy"></i> Мотивация</button>
+        </nav>
+        <button class="profile-pill" data-view="profile">
+          <span class="avatar">АМ</span>
+          <span>Алексей</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Демо-версия для GitHub Pages</p>
+            <h1>TaskHub - рабочее пространство для задач и проектов</h1>
+            <p class="hero-text">
+              PHP/MySQL-версия лежит в репозитории, а эта страница показывает интерфейс без сервера:
+              задачи, канбан, проекты, друзья, мотивационная доска и профиль.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view="board"><i class="bx bx-columns"></i> Открыть доску</button>
+              <button class="btn btn-secondary" id="openTaskModal"><i class="bx bx-plus"></i> Новая задача</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="stat-card">
+              <span>Задач</span>
+              <strong id="tasksTotal">8</strong>
+            </div>
+            <div class="stat-card">
+              <span>Проектов</span>
+              <strong>4</strong>
+            </div>
+            <div class="stat-card">
+              <span>Команда</span>
+              <strong>12</strong>
+            </div>
+            <div class="progress-widget">
+              <div>
+                <span>Прогресс недели</span>
+                <strong>72%</strong>
+              </div>
+              <div class="progress"><span style="width:72%"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="view active" id="tasks">
+          <div class="page-header">
+            <div>
+              <p class="section-kicker">Личный список</p>
+              <h2>Мои задачи</h2>
+            </div>
+            <div class="toolbar">
+              <select id="priorityFilter">
+                <option value="all">Все приоритеты</option>
+                <option value="high">Высокий</option>
+                <option value="medium">Средний</option>
+                <option value="low">Низкий</option>
+              </select>
+              <button class="btn btn-primary" id="openTaskModal2"><i class="bx bx-plus"></i> Добавить</button>
+            </div>
+          </div>
+          <div class="tasks-list" id="taskList"></div>
+        </section>
+
+        <section class="view" id="board">
+          <div class="page-header">
+            <div>
+              <p class="section-kicker">Drag & drop</p>
+              <h2>Канбан-доска</h2>
+            </div>
+            <button class="btn btn-secondary" id="resetBoard"><i class="bx bx-refresh"></i> Сбросить демо</button>
+          </div>
+          <div class="kanban-board" id="kanbanBoard">
+            <div class="kanban-column" data-status="planned">
+              <div class="column-header"><span>В плане</span><b>0</b></div>
+              <div class="column-content"></div>
+            </div>
+            <div class="kanban-column" data-status="progress">
+              <div class="column-header"><span>В работе</span><b>0</b></div>
+              <div class="column-content"></div>
+            </div>
+            <div class="kanban-column" data-status="done">
+              <div class="column-header"><span>Готово</span><b>0</b></div>
+              <div class="column-content"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="projects">
+          <div class="page-header">
+            <div>
+              <p class="section-kicker">Командная работа</p>
+              <h2>Проекты</h2>
+            </div>
+            <button class="btn btn-primary" data-toast="Проект создан в демо-режиме"><i class="bx bx-folder-plus"></i> Новый проект</button>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card">
+              <div class="project-header"><h3>Запуск лендинга</h3><span class="badge success">active</span></div>
+              <p>Дизайн, тексты, аналитика и финальный релиз промо-страницы.</p>
+              <div class="project-stats"><span><i class="bx bx-task"></i> 14 задач</span><span><i class="bx bx-user"></i> 5 участников</span></div>
+            </article>
+            <article class="project-card">
+              <div class="project-header"><h3>CRM для отдела продаж</h3><span class="badge warning">progress</span></div>
+              <p>Воронка, карточки клиентов, отчеты и уведомления менеджеров.</p>
+              <div class="project-stats"><span><i class="bx bx-task"></i> 28 задач</span><span><i class="bx bx-user"></i> 8 участников</span></div>
+            </article>
+            <article class="project-card">
+              <div class="project-header"><h3>Мобильное приложение</h3><span class="badge info">planning</span></div>
+              <p>Прототип, сценарии входа, пуши и личный кабинет.</p>
+              <div class="project-stats"><span><i class="bx bx-task"></i> 9 задач</span><span><i class="bx bx-user"></i> 4 участника</span></div>
+            </article>
+            <article class="project-card">
+              <div class="project-header"><h3>Интеграции</h3><span class="badge success">active</span></div>
+              <p>Подключение календаря, Telegram-бота и экспортов PDF.</p>
+              <div class="project-stats"><span><i class="bx bx-task"></i> 17 задач</span><span><i class="bx bx-user"></i> 6 участников</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="friends">
+          <div class="page-header">
+            <div>
+              <p class="section-kicker">Контакты</p>
+              <h2>Друзья</h2>
+            </div>
+            <button class="btn btn-primary" data-toast="Заявка отправлена"><i class="bx bx-user-plus"></i> Добавить друга</button>
+          </div>
+          <div class="people-grid">
+            <article class="person-card"><span class="avatar">МК</span><h3>Мария Котова</h3><p>Project Manager</p><button class="btn btn-secondary">В проект</button></article>
+            <article class="person-card"><span class="avatar">ИС</span><h3>Илья Смирнов</h3><p>Frontend Developer</p><button class="btn btn-secondary">В проект</button></article>
+            <article class="person-card"><span class="avatar">НА</span><h3>Ника Алексеева</h3><p>UX/UI Designer</p><button class="btn btn-secondary">В проект</button></article>
+          </div>
+        </section>
+
+        <section class="view" id="motivation">
+          <div class="page-header">
+            <div>
+              <p class="section-kicker">Командный настрой</p>
+              <h2>Мотивационная доска</h2>
+            </div>
+            <button class="btn btn-primary" data-toast="Пост опубликован"><i class="bx bx-message-square-add"></i> Опубликовать</button>
+          </div>
+          <div class="motivation-grid">
+            <article class="motivation-card"><p>Большие релизы делаются маленькими уверенными шагами.</p><span>Алексей · 18 лайков</span></article>
+            <article class="motivation-card"><p>Если задача кажется мутной, начни с первого ясного действия.</p><span>Мария · 24 лайка</span></article>
+            <article class="motivation-card"><p>Хорошая команда не шумит, а двигает проект вперед.</p><span>Илья · 15 лайков</span></article>
+          </div>
+        </section>
+
+        <section class="view" id="profile">
+          <div class="profile-card">
+            <span class="avatar avatar-large">АМ</span>
+            <div>
+              <p class="section-kicker">Профиль</p>
+              <h2>Алексей Морозов</h2>
+              <p>alexey@taskhub.local · Product Owner</p>
+            </div>
+            <div class="profile-stats">
+              <span><b>42</b> задачи</span>
+              <span><b>4</b> проекта</span>
+              <span><b>12</b> друзей</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal" id="taskModal" aria-hidden="true">
+      <form class="modal-content" id="taskForm">
+        <div class="modal-header">
+          <h3>Новая задача</h3>
+          <button type="button" class="modal-close" id="closeTaskModal">&times;</button>
+        </div>
+        <label>Название <input name="title" required placeholder="Например: проверить макеты" /></label>
+        <label>Описание <textarea name="description" placeholder="Короткое описание задачи"></textarea></label>
+        <label>Приоритет
+          <select name="priority">
+            <option value="high">Высокий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="low">Низкий</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelTask">Отмена</button>
+          <button class="btn btn-primary" type="submit">Добавить</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

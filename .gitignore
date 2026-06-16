@@ -1,0 +1,9 @@
+__MACOSX/
+.DS_Store
+*/.DS_Store
+uploads/avatars/*
+uploads/attachments/*
+logs/
+*.log
+.env
+.env.*

@@ -1,0 +1,16 @@
+# Защита папки uploads
+# Разрешаем только изображения и документы
+<FilesMatch "\.(jpg|jpeg|png|gif|webp|pdf|doc|docx)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
+
+# Запрещаем выполнение PHP
+<FilesMatch "\.php$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Запрещаем листинг директорий
+Options -Indexes
+

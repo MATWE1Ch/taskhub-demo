@@ -1,0 +1,4 @@
+# Защита конфигурационных файлов
+Order Deny,Allow
+Deny from all
+
